@@ -8,11 +8,14 @@ Bu proje eğitim amaçlıdır. Sağlık kararlarında kullanmayın. Fiziksel don
 
 ## Hızlı başlangıç
 
-1. 3,3 V uyumlu MAX30102 ve SSD1306 modüllerini şemaya göre bağla.
-2. Arduino IDE'de **esp32 by Espressif Systems 2.0.17** kart paketini ve [kurulum rehberindeki kütüphaneleri](docs/kurulum.md#2-kütüphaneleri-kur) yükle.
-3. **ESP32 Dev Module** kartını ve ESP32'nin seri portunu seç.
-4. İki I²C adresini kontrol etmek için [I2CScanner](examples/I2CScanner/I2CScanner.ino) örneğini yükle. Seri Monitör'de 115200 baud ile **0x57** ve **0x3C** bekle.
-5. [PulseOximeter.ino](firmware/PulseOximeter/PulseOximeter.ino) dosyasını aç ve **Yükle** düğmesine bas. Parmağını sabit tut. OLED'in ilk pencere için yaklaşık dört saniye veri toplamasını bekle.
+1. GitHub sayfasında **Code → Download ZIP** seçeneğine tıkla veya [projeyi ZIP olarak indir](https://github.com/AhmetSoyluu/esp32-max30102-oximeter/archive/refs/heads/main.zip). ZIP'i bir klasöre çıkart.
+2. USB kablosu çıkarılmışken 3,3 V uyumlu MAX30102 ve SSD1306 modüllerini yukarıdaki şemaya göre bağla.
+3. [Arduino IDE 2'yi yükle](https://www.arduino.cc/en/software). **esp32 by Espressif Systems 2.0.17** kart paketini ve [dört kütüphaneyi](docs/kurulum.md#3-kart-paketini-ve-kütüphaneleri-kur) kur.
+4. ESP32'yi veri aktarabilen bir USB kablosuyla bağla. Arduino IDE'de **ESP32 Dev Module** kartını ve ESP32'nin COM portunu seç.
+5. Arduino IDE'de **Dosya → Aç** ile çıkardığın klasördeki `firmware/PulseOximeter/PulseOximeter.ino` dosyasını aç. **Doğrula**, ardından **Yükle** düğmesine bas.
+6. OLED'de **Parmak yerlestirin** yazısını gördüğünde parmağını sensörün üzerinde sabit tut. İlk pencere yaklaşık dört saniyede dolar. Seri Monitör'ü **115200 baud** ile açarak sonuçları da görebilirsin.
+
+Bağlantıyı önce tek tek denemek veya bir kurulum hatasını çözmek için [adım adım kurulum rehberini](docs/kurulum.md) izle.
 
 ## Türkçe eğitim
 
