@@ -47,13 +47,15 @@ USB kablosu çıkarılmışken kabloları bağla. Şema pin adlarını gösterir
 
 1. Arduino IDE'de **Dosya → Aç** ile çıkardığın klasörden `examples/I2CScanner/I2CScanner.ino` dosyasını aç ve **Yükle** düğmesine bas. **Araçlar → Seri Monitör** üzerinden **115200 baud** seç. Listede OLED için **0x3C**, MAX30102 için **0x57** görünmeli.
 2. Ekranı ayrı denemek için `examples/OLEDTest/OLEDTest.ino` dosyasını aç ve yükle. OLED'de çerçeve ve **OLED calisiyor** yazısı görünmeli.
-3. `firmware/PulseOximeter/PulseOximeter.ino` dosyasını aç. Klasörün içindeki `src` klasörünü yerinde bırak. **Doğrula** düğmesi derler. Ardından **Yükle** düğmesi yazılımı ESP32'ye aktarır.
+3. `firmware/PulseOximeter/PulseOximeter.ino` dosyasını aç. Bu sürüm tek dosyalıdır. Önceki sürümden geçiyorsan yeni ZIP'i ayrı bir klasöre çıkararak eski kaynak dosyalarının derlemeye karışmasını önle. **Doğrula** düğmesi derler. Ardından **Yükle** düğmesi yazılımı ESP32'ye aktarır.
 
 ## 6. İlk ölçümü al
 
-1. OLED'de **Parmak yerlestirin** yazısını gördüğünde parmak ucunu sensörün üzerine hafifçe koy. Elini masaya dayayıp parmağını sabit tut.
-2. **Olcum yapiliyor** yazısını ve ilerleme çubuğunu bekle. İlk veri penceresi yaklaşık dört saniyede dolar. Geçerli sonuçlar **BPM** ve **O2** satırlarında görünür.
-3. OLED'de **--** görürsen o sonucun geçerlilik kontrolü henüz geçmemiştir. Seri Monitör'ü **115200 baud** ile açıp **d** yaz ve gönder. **hz** değeri yaklaşık 25 olmalı. **validHR** ve **validO2** ilgili hesabın bayraklarıdır.
+1. Ekranda **Parmagini sensore** yazısı göründüğünde parmak ucunu sensörün üzerine hafifçe koy. Elini masaya dayayıp 15–20 saniye sabit tut.
+2. **Sinyal oturuyor...** ilk iki saniyede görünür. Ardından **Nabiz araniyor...** sırasında grafiği izle. Dört geçerli atım aralığı toplandığında BPM görünür. Kalp simgesi algılanan atımları gösterir.
+3. **SpO2 hesaplaniyor...** yazısı sırasında geçerli tahminlerin birikmesini bekle. **--** görülen satırda henüz geçerli sonuç yoktur. Sonuçlar hazır olduğunda alt satırda yaklaşık PI görünür.
+4. Seri Monitör'ü **115200 baud** ile aç. Teşhis satırında `hz` yaklaşık 100, parmak yerleştirilince `finger=1` olmalı. `validHR` ve `validO2` alanları hesaplama durumunu gösterir.
+5. Canlı grafiği bilgisayarda izlemek için **Araçlar → Seri Çizici** ekranında `w` gönder. [Diğer seri komutlar ve grafik açıklamaları](ppg.md)
 
 ## Kurulum hataları
 
@@ -61,6 +63,6 @@ USB kablosu çıkarılmışken kabloları bağla. Şema pin adlarını gösterir
 |---|---|
 | COM portu yok | Başka bir USB veri kablosu ve USB girişi dene. Kartın USB–seri dönüştürücüsünü kontrol et. |
 | Yükleme **Connecting…** satırında kalıyor | Kartta BOOT düğmesi varsa bağlantı aranırken basılı tut, yazma başladığında bırak. Portu kullanan diğer Seri Monitör pencerelerini kapat. |
-| **No such file or directory** hatası | Hata mesajındaki eksik kütüphaneyi kontrol et. `src` dosyaları eksikse ZIP'i yeniden ayıkla ve projedeki ana eskizi aç. |
+| **No such file or directory** hatası | Hata mesajındaki eksik kütüphaneyi kontrol et. Örneğin `MAX30105.h` eksikse SparkFun MAX3010x paketini kur. |
 | Tarayıcıda 0x3C veya 0x57 eksik | USB'yi çıkar. Ortak GND, 3,3 V uyumu ve SDA/SCL bağlantılarını pin etiketlerinden doğrula. |
-| OLED'de **Sinyali kontrol et** veya **Kismi sonuc** | Parmağını sabit tut, sensörü doğrudan ışıktan koru ve [donanım testlerini](test.md) uygula. |
+| OLED'de **Hareket! Sabit tut** veya uzun süre **Nabiz araniyor...** | Parmağını sabit tut, sensörü doğrudan ışıktan koru ve [donanım testlerini](test.md) uygula. |

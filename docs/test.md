@@ -6,23 +6,25 @@ Bir değişikliği değerlendirirken sürümü, kartı, sensör modülünü, ayd
 |---|---|---|
 | I²C | I2CScanner'ı yükle | 0x57 ve 0x3C görünür |
 | OLED | OLEDTest'i yükle | Çerçeve ve yazı okunur |
-| FIFO hızı | d modunda 30 saniye ara ile iki n değerini kaydet | Fark yaklaşık 750 çift (735–765). fifo, i2c ve timeout artışını kaydet |
-| Yerleşim | r ve p modlarında 15 saniye sabit tut | İki kanalda tekrarlayan dalgalar aranır |
-| Sonucu silme | Ölçüm varken parmağı kaldır, sonra geri koy | Eski sonuç temizlenir. Yeni 100 çiftle yeniden hesaplanır |
-| Hareket | Kısa süre parmağı oynat, sonra sabitle | Dalga değişimini ve validHR/validO2 durumlarını kaydet |
-| Uzun çalışma | d modunda 10 dakika çalıştır | Kilitlenme veya beklenmedik sayaç artışı olmamalı |
+| FIFO hızı | d modunda 30 saniye arayla iki n değerini kaydet | Hedef 3000 çift (deneme toleransı 2940–3060). ovf, i2c ve timeout artışını kontrol et |
+| Dalga | r, f ve w modlarını sırayla dene | İki kanalda tekrarlayan dalgaları ve her atım için bir işaret olup olmadığını incele |
+| Parmak kaldırma | Sonuçlar görünürken parmağı çek ve tekrar yerleştir | Sonuçlar silinir, iki saniyelik oturma süresi yeniden başlar |
+| Hareket | Parmağı kısa süre oynatıp sabitle | art=1 algılanırsa sonuçlar temizlenir, temiz sinyalle yeniden hesaplanır |
+| Uzun çalışma | d modunda 10 dakika çalıştır | Kilitlenme veya beklenmedik hata sayacı artışı olmamalı |
 
-## Geçersiz ölçümde
+## Sonuç görünmüyorsa
 
-- **Sensor/I2C hatasi** görüyorsan iki adresi tekrar tara. Ortak GND, SDA/SCL sırası ve modül beslemesini kontrol et.
-- **Pencere dolmuyor** ise IR değerini parmaksız ve parmakla karşılaştır. Parmak algılama eşikleri başlangıçta 12.000 ve 9.000 sayımdır. Parmağın yerleşimi doğrulandığı halde bu eşikler modülüne uymuyorsa [measurement.hpp](../firmware/PulseOximeter/src/measurement.hpp) içindeki iki eşiği ölçülen değerlere göre ayarla.
-- **clip=1** görüyorsan baskıyı, dış ışığı ve LED seviyesini kontrol et. **red/ir** değerleri 262.143 civarında kalıyorsa LED değerini küçük adımlarla düşür.
-- **validHR=0, validO2=0** ise önce **p** modunda tekrarlanan PPG dalgalarını ara. **validHR=1, validO2=0** ise RED kanalını da incele. Sabit konumda iki kanalın kırpılmadan birlikte değişmesini bekle.
-- **fifo, i2c veya timeout artıyorsa** önce kısa kablo, sağlam temas ve uygun I²C pull-up ile tekrarla. Hata sırasında kaydedilen verileri karşılaştırmadan çıkar.
+- **sensor=0 veya oled=0** görüyorsan tarama örneğiyle iki adresi tekrar kontrol et. Kabloları kontrol ettikten sonra ana kodu yeniden yükle.
+- **finger=0** kalıyorsa `r` ile parmak varken ve yokken IR'yi ölç. Gerekirse [ana eskizde](../firmware/PulseOximeter/PulseOximeter.ino) 15.000 ve 10.000 sayımlık `PPG_FINGER_ON` ve `PPG_FINGER_OFF` eşiklerini kendi modülüne göre ayarla. İlk eşik daha yüksek olmalı.
+- **sat=1** bir kanalın en az 260.000 sayım gördüğünü belirtir. Dış ışığı azalt, yerleşimi kontrol et. Gerekirse ilgili `LED_CURRENT_RED` veya `LED_CURRENT_IR` değerini küçük adımlarla düşür.
+- **art=1** filtrelenmiş IR genliği DC seviyesinin %3'ünü aştığında görünür. Cihaz son aşımın ardından yaklaşık bir saniye bekler. Bu kontrol bazı hareketleri kaçırabilir.
+- **validHR=0** ise `w` grafiğindeki dalganın eşiği düzenli geçip geçmediğine bak. `hist` kabul edilen aralık sayısıdır. En az dört aralık gerekir.
+- **validHR=1 ve validO2=0** ise `fill` değerinin 300'e ulaştığını kontrol et. PI, R ve RED kanalını incele. Üç ardışık geçerli tahmin gerekir.
+- **ovf, i2c, timeout** artışı sırasıyla FIFO kaybı riski, okuma hatası veya veri kesintisi anlamına gelir. **drops** seri porta aktarılamayan satırları sayar. Sorunlu bölümleri ölçüm karşılaştırmasından çıkar.
 
 ## Referans ölçümü
 
-Dinlenme halindeki aynı kişide iki cihazı farklı parmaklara yerleştir. Cihazların oturmasını bekle. Her 10 saniyede bir iki cihazın gösterdiği sonuçları aynı anda kaydet. En az 10 kayıt topla. Prototip ölçümü geçersizse ilgili alanı boş bırak; geçerli ölçüm oranı hesabına bu satır da katılır. Deneme sırasında oksijen düzeyini değiştirmeye çalışma. Sonuçları yalnızca eğitim amaçlı prototip karşılaştırması olarak değerlendir.
+Dinlenme halindeki aynı kişide iki cihazı farklı parmaklara yerleştir. Cihazların oturmasını bekle. Her 10 saniyede bir iki cihazın gösterdiği sonuçları aynı anda kaydet. En az 10 kayıt topla. Prototip ölçümü geçersizse ilgili alanı boş bırak. Geçerli ölçüm oranı hesabına bu satır da katılır. Deneme sırasında oksijen düzeyini değiştirmeye çalışma. Sonuçları yalnızca eğitim amaçlı prototip karşılaştırması olarak değerlendir.
 
 Yerel ve Git tarafından yok sayılan **measurements** klasörüne aşağıdaki başlıkla bir CSV kaydet. İsim, tanımlayıcı veya gerçek sağlık verisini herkese açık depoya yükleme.
 

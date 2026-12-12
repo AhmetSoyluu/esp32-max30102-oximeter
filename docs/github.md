@@ -10,7 +10,7 @@ python tools/check.py --install
 
 Komut satırı testi için Python 3, G++ ve Arduino CLI gerekir. Windows'ta betik Arduino IDE'nin varsayılan kurulumundaki CLI'ı da bulur. Farklı bir konum kullanıyorsan **--cli** ile tam yolu ver. **--install** derleme bağımlılıklarını hazırlar. Sonraki çalıştırmalarda **python tools/check.py** yeterlidir. Yalnızca sentetik C++ testleri için **--native-only** ekle.
 
-GitHub Actions, push ve pull request sonrasında ana firmware'i ve iki tanı örneğini ESP32 için derler. RED/IR sırası, kayan pencere, bayraklar, temizleme, gerçek Maxim algoritmasının sentetik girdileri ve filtre frekans tepkisi de otomatik testlerle denetlenir.
+GitHub Actions, push ve pull request sonrasında ana firmware'i ve iki tanı örneğini ESP32 için derler. RED/IR sırası, RMS tamponu, atım aralıkları, sentetik PPG, kesinti sonrası toparlanma ve filtre frekans tepkisi de otomatik testlerle denetlenir.
 
 ## Değişiklik gönder
 
@@ -35,4 +35,4 @@ gh repo create esp32-max30102-oximeter --public --source . --remote origin --pus
 gh run list --branch main
 ~~~
 
-GitHub Actions başarılı olduktan sonra **gh release create v0.1.0 --target main --prerelease --title "v0.1.0 Prototip" --notes-file CHANGELOG.md** ile ön sürümü oluştur. GitHub CLI kullanmıyorsan GitHub'da **New repository → Public** ile boş depo oluştur ve ekrandaki **push an existing repository** komutlarını çalıştır. [GitHub CLI depo oluşturma kılavuzu](https://cli.github.com/manual/gh_repo_create)
+GitHub Actions başarılı olduktan sonra **gh release create v0.2.0 --target main --prerelease --title "v0.2.0 Prototip" --notes-file CHANGELOG.md** ile ön sürümü oluştur. GitHub CLI kullanmıyorsan GitHub'da **New repository → Public** ile boş depo oluştur ve ekrandaki **push an existing repository** komutlarını çalıştır. [GitHub CLI depo oluşturma kılavuzu](https://cli.github.com/manual/gh_repo_create)

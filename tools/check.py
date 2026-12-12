@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run ESP32 compile checks and native tests against the included Maxim algorithm."""
+"""Run ESP32 compile checks and native tests against the single-file PPG processor."""
 import argparse
 import os
 from pathlib import Path
@@ -42,8 +42,8 @@ def main():
     executable = BUILD / ("test_ppg.exe" if os.name == "nt" else "test_ppg")
     runtime = ["-static"] if os.name == "nt" else []
     subprocess.run([args.cxx, *runtime, "-std=c++11",
-                    "-Ifirmware/PulseOximeter/src", "tests/test_ppg.cpp",
-                    "firmware/PulseOximeter/src/maxim_algorithm.cpp", "-o", str(executable)],
+                    "-Wall", "-Wextra", "tests/test_ppg.cpp",
+                    "-o", str(executable)],
                    cwd=ROOT, check=True)
     subprocess.run([str(executable)], check=True)
     if not args.native_only:

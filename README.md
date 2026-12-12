@@ -1,33 +1,31 @@
-# ESP32 ve MAX30102 ile nabız ve SpO₂ prototipi
+# ESP32 ve MAX30102 ile canlı nabız grafiği ve SpO₂ tahmini
 
-ESP32, MAX30102'nin kırmızı (RED) ve kızılötesi (IR) örneklerini toplar. Maxim algoritması dakikadaki nabzı (BPM) ve tahmini oksijen doygunluğunu (SpO₂) hesaplar. SSD1306 ekranında her sonuç kendi geçerlilik bayrağına göre gösterilir.
+ESP32 WROOM, MAX30102'den saniyede 100 RED/IR çifti okur. OLED'de filtrelenmiş nabız dalgası, atım simgesi, BPM ve tahmini SpO₂ görünür. Arduino için gereken proje kodu tek bir dosyadadır.
 
-Bu proje eğitim amaçlıdır. Sağlık kararlarında kullanmayın. Fiziksel donanım doğrulaması ve referans oksimetre karşılaştırması bekleniyor. Sentetik testler algoritma entegrasyonunu kontrol eder. [Oksimetre ölçümlerinin sınırlamaları](https://www.fda.gov/consumers/consumer-updates/pulse-oximeters-and-oxygen-concentrators-what-know-about-home-oxygen-therapy)
+**[Projeyi ZIP olarak indir](https://github.com/AhmetSoyluu/esp32-max30102-oximeter/archive/refs/heads/main.zip) · [Adım adım Türkçe kurulum](docs/kurulum.md) · [Tek dosyalı Arduino kodu](firmware/PulseOximeter/PulseOximeter.ino)**
+
+> Eğitim amaçlı prototip. SpO₂ hesabı deneysel katsayılar kullanır. Fiziksel donanım testleri ve referans karşılaştırması bekleniyor. Sağlık kararlarında kullanmayın. [FDA oksimetre kılavuzu](https://www.fda.gov/consumers/consumer-updates/pulse-oximeters-and-oxygen-concentrators-what-know-about-home-oxygen-therapy)
 
 ![ESP32, MAX30102 ve SSD1306 bağlantı şeması](docs/baglanti.svg)
 
 ## Hızlı başlangıç
 
-1. GitHub sayfasında **Code → Download ZIP** seçeneğine tıkla veya [projeyi ZIP olarak indir](https://github.com/AhmetSoyluu/esp32-max30102-oximeter/archive/refs/heads/main.zip). ZIP'i bir klasöre çıkart.
-2. USB kablosu çıkarılmışken 3,3 V uyumlu MAX30102 ve SSD1306 modüllerini yukarıdaki şemaya göre bağla.
-3. [Arduino IDE 2'yi yükle](https://www.arduino.cc/en/software). **esp32 by Espressif Systems 2.0.17** kart paketini ve [dört kütüphaneyi](docs/kurulum.md#3-kart-paketini-ve-kütüphaneleri-kur) kur.
-4. ESP32'yi veri aktarabilen bir USB kablosuyla bağla. Arduino IDE'de **ESP32 Dev Module** kartını ve ESP32'nin COM portunu seç.
-5. Arduino IDE'de **Dosya → Aç** ile çıkardığın klasördeki `firmware/PulseOximeter/PulseOximeter.ino` dosyasını aç. **Doğrula**, ardından **Yükle** düğmesine bas.
-6. OLED'de **Parmak yerlestirin** yazısını gördüğünde parmağını sensörün üzerinde sabit tut. İlk pencere yaklaşık dört saniyede dolar. Seri Monitör'ü **115200 baud** ile açarak sonuçları da görebilirsin.
+1. ZIP'i çıkart. ESP32'nin USB bağlantısını kesip 3,3 V uyumlu modülleri şemaya göre bağla. İki kart da GPIO 21 (SDA), GPIO 22 (SCL) ve GND hatlarını paylaşır.
+2. [Arduino IDE 2'yi indir](https://www.arduino.cc/en/software). **esp32 by Espressif Systems 2.0.17** kart paketini ve [dört kütüphaneyi](docs/kurulum.md#3-kart-paketini-ve-kütüphaneleri-kur) kur.
+3. USB veri kablosunu bağla. **ESP32 Dev Module** ve kartın COM portunu seç.
+4. **Dosya → Aç** ile `firmware/PulseOximeter/PulseOximeter.ino` dosyasını aç. **Doğrula** ve ardından **Yükle** düğmesine bas.
+5. Parmağını sensörün üzerinde hafifçe tut. İlk iki saniye filtreler oturur. BPM için dört geçerli atım aralığı, SpO₂ için üç geçerli oran tahmini gerekir. İlk denemede elini 15–20 saniye sabit tut.
+6. **Seri Monitör**'ü **115200 baud** ile aç. Başlangıçtaki teşhis satırında `hz` yaklaşık 100 olmalı. **Seri Çizici**'de `w` göndererek dalga, eşik ve atım işaretlerini izle.
 
-Bağlantıyı önce tek tek denemek veya bir kurulum hatasını çözmek için [adım adım kurulum rehberini](docs/kurulum.md) izle.
+## Türkçe rehberler
 
-## Türkçe eğitim
-
-| Adım | Rehber |
+| Konu | Rehber |
 |---|---|
-| 1 | [Bağlantılar, Arduino IDE kurulumu ve ilk yükleme](docs/kurulum.md) |
-| 2 | [FIFO, 25 Hz örnekleme, PPG grafikleri ve geçerlilik](docs/ppg.md) |
-| 3 | [Donanım testleri, sorun giderme ve referans karşılaştırması](docs/test.md) |
-| 4 | [Geliştirme, otomatik testler ve GitHub yayını](docs/github.md) |
+| Bağlantı, sürümler, örnekler ve ilk yükleme | [Kurulum](docs/kurulum.md) |
+| 100 Hz, filtreler, BPM, SpO₂ ve seri komutlar | [PPG işleme](docs/ppg.md) |
+| Sinyal sorunları ve referans ölçüm tablosu | [Donanım testleri](docs/test.md) |
+| Otomatik testler, geliştirme ve yayın | [GitHub kullanımı](docs/github.md) |
 
-Seri Monitör'de **115200 baud** kullan. **d** ile teşhis, **r** ile ham RED/IR, **p** ile AC, **f** ile filtrelenmiş PPG, **c** ile CSV, **m** ile sonuç çıktısı seçilir. **x** ölçümü sıfırlar, **h** komutları listeler.
+## Kaynaklar
 
-## Lisans ve kaynaklar
-
-Bu depoda yazılan kod MIT lisanslıdır. SparkFun sürücüsü ve Adafruit kütüphaneleri Arduino kütüphane yöneticisinden kurulur. Maxim algoritmasının SparkFun 1.1.2 sürümünden uyarlanan kopyası özgün lisans bildirimini korur. [MIT lisansı](LICENSE) · [SparkFun Example8](https://github.com/sparkfun/SparkFun_MAX3010x_Sensor_Library/blob/master/examples/Example8_SPO2/Example8_SPO2.ino) · [Analog Devices MAX30102 veri sayfası](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX30102.pdf)
+[MIT lisansı](LICENSE) · [MAX30102 veri sayfası](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX30102.pdf) · [SparkFun MAX3010x sürücüsü](https://github.com/sparkfun/SparkFun_MAX3010x_Sensor_Library) · [Analog Devices ölçüm profilleri](https://www.analog.com/media/en/technical-documentation/user-guides/max3010x-ev-kits-recommended-configurations-and-operating-profiles.pdf)
