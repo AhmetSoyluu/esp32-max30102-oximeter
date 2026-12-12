@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="365" viewBox="0 0 800 365" role="img" aria-labelledby="title desc">
+<title id="title">ESP32, MAX30102 ve SSD1306 I²C bağlantıları</title>
+<desc id="desc">ESP32 3V3 iki modülün VCC girişine, GND ortak toprağa, GPIO 21 iki SDA ucuna, GPIO 22 iki SCL ucuna bağlanır.</desc>
+<rect width="800" height="365" rx="18" fill="#f4f8fb"/>
+<g font-family="Arial, sans-serif" fill="#142238">
+<text x="28" y="42" font-size="24" font-weight="700">ESP32 ile ortak I²C bağlantısı</text>
+<text x="28" y="67" font-size="14">Pin adları gösterilmiştir. Kart üzerindeki fiziksel dizilimi kontrol et.</text>
+<g stroke="#a8bad0" fill="#fff">
+<rect x="28" y="92" width="154" height="245" rx="10"/>
+<rect x="374" y="92" width="175" height="245" rx="10"/>
+<rect x="603" y="92" width="169" height="245" rx="10"/>
+</g>
+<g font-size="19" font-weight="700">
+<text x="45" y="121">ESP32 WROOM</text>
+<text x="390" y="121">MAX30102</text>
+<text x="619" y="121">SSD1306</text>
+</g>
+<g font-size="14">
+<text x="390" y="143">I²C adresi 0x57</text>
+<text x="619" y="143">I²C adresi 0x3C</text>
+</g>
+<g font-size="15" font-weight="700">
+<g fill="#a42030"><text x="45" y="183">3V3</text><text x="390" y="183">VIN/VCC</text><text x="619" y="183">VCC</text></g>
+<g fill="#252934"><text x="45" y="223">GND</text><text x="390" y="223">GND</text><text x="619" y="223">GND</text></g>
+<g fill="#00627f"><text x="45" y="263">GPIO 21</text><text x="390" y="263">SDA</text><text x="619" y="263">SDA</text></g>
+<g fill="#116640"><text x="45" y="303">GPIO 22</text><text x="390" y="303">SCL</text><text x="619" y="303">SCL</text></g>
+</g>
+</g>
+<g fill="none" stroke-width="4" stroke-linecap="round">
+<path d="M182 177H374 M549 177H603" stroke="#a42030"/>
+<path d="M182 217H374 M549 217H603" stroke="#252934"/>
+<path d="M182 257H374 M549 257H603" stroke="#00627f"/>
+<path d="M182 297H374 M549 297H603" stroke="#116640"/>
+</g>
+<g font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#142238">
+<text x="278" y="169">3,3 V</text>
+<text x="278" y="209">Ortak GND</text>
+<text x="278" y="249">SDA</text>
+<text x="278" y="289">SCL</text>
+</g>
+</svg>

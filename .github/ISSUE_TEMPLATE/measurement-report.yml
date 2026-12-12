@@ -1,0 +1,25 @@
+name: Donanım test raporu
+description: Kart, örnekleme ve PPG gözlemlerini paylaş.
+title: "[Donanım] "
+body:
+  - type: input
+    id: versions
+    attributes:
+      label: Proje sürümü ve ESP32 kart modeli
+    validations:
+      required: true
+  - type: input
+    id: sensor
+    attributes:
+      label: MAX30102 modülü ve LED ayarı
+  - type: textarea
+    id: diagnostic
+    attributes:
+      label: FIFO hızı, hata sayaçları ve geçerlilik bayrakları
+      description: Kişisel sağlık ölçümleri veya isim ekleme.
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Denenen adımlar ve gözlem
+    validations:
+      required: true

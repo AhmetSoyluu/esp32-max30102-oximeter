@@ -1,0 +1,17 @@
+name: ESP32 build and tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+        with:
+          version: '1.4.1'
+      - name: Compile and run tests
+        run: python3 tools/check.py --install

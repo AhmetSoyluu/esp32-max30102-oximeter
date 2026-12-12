@@ -1,0 +1,9 @@
+/build/
+/.arduino-libs/
+/measurements/
+.env*
+*.pem
+*.key
+*.bin
+*.elf
+__pycache__/
